@@ -1,0 +1,5 @@
+{
+  "watch": ["server.js", ".env"],
+  "ignore": ["*.zip", "node_modules/**", ".git/**", "assets/**"],
+  "ext": "js,json,env"
+}

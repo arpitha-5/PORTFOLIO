@@ -1,0 +1,1004 @@
+/* ===== EDUCATION & INTERNSHIP EXPERIENCE — THEME-ADAPTIVE REDESIGN ===== */
+#experience.exp-redesign-section {
+  --exp-bg: color-mix(in srgb, var(--bg, #050b12) 96%, var(--surface, #091522));
+  --exp-card: var(--surface, #091522);
+  --exp-surface-soft: color-mix(in srgb, var(--card, #0d1c2a) 88%, var(--surface, #091522));
+  --exp-card-hover: var(--card-hover, #122638);
+  --exp-primary: var(--theme-primary, #00e6a8);
+  --exp-primary-rgb: var(--theme-primary-rgb, 0, 230, 168);
+  --exp-secondary: var(--theme-secondary, #12d9f5);
+  --exp-secondary-rgb: var(--theme-secondary-rgb, 18, 217, 245);
+  --exp-blue: var(--theme-accent, #a855f7);
+  --exp-accent-rgb: var(--theme-accent-rgb, 168, 85, 247);
+  --exp-heading: var(--text, #eaf8f5);
+  --exp-body: var(--soft, #a3c6c2);
+  --exp-muted: var(--muted, #62817f);
+  --exp-border: var(--border, rgba(0, 230, 168, 0.16));
+  --exp-border-accent: rgba(var(--exp-primary-rgb), 0.24);
+  --exp-border-hover: rgba(var(--exp-primary-rgb), 0.45);
+  --exp-light-purple: rgba(var(--exp-primary-rgb), 0.12);
+  --exp-light-blue: rgba(var(--exp-secondary-rgb), 0.12);
+  --exp-tag-blue-border: rgba(var(--exp-secondary-rgb), 0.24);
+  --exp-tag-blue-fg: var(--exp-secondary);
+  --exp-mark-blue-bg: linear-gradient(135deg, rgba(var(--exp-secondary-rgb), 0.18), rgba(var(--exp-primary-rgb), 0.12));
+  --exp-mark-violet-bg: linear-gradient(135deg, rgba(var(--exp-accent-rgb), 0.18), rgba(var(--exp-primary-rgb), 0.12));
+  --exp-btn-bg: var(--theme-primary, #00e6a8);
+  --exp-btn-hover: var(--theme-secondary, #12d9f5);
+  --exp-btn-fg: #041310;
+  --exp-shadow-sm: 0 8px 24px rgba(0, 0, 0, 0.2);
+  --exp-shadow-md: 0 14px 34px rgba(0, 0, 0, 0.3);
+
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: clamp(64px, 7.5vw, 104px) clamp(16px, 3.6vw, 40px) !important;
+  overflow-x: clip;
+  background:
+    radial-gradient(ellipse 38% 32% at 6% 10%, rgba(var(--exp-primary-rgb), 0.08), transparent 72%),
+    radial-gradient(ellipse 40% 34% at 95% 22%, rgba(var(--exp-secondary-rgb), 0.07), transparent 72%),
+    radial-gradient(ellipse 36% 30% at 88% 92%, rgba(var(--exp-accent-rgb), 0.06), transparent 70%),
+    var(--exp-bg) !important;
+  color: var(--exp-body) !important;
+  font-family: var(--ff-body, 'DM Sans', system-ui, -apple-system, sans-serif);
+  border-top: 1px solid var(--exp-border);
+  border-bottom: 1px solid var(--exp-border);
+  box-sizing: border-box;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Per-theme accessible button foreground */
+body[data-theme="purple-galaxy"] #experience.exp-redesign-section {
+  --exp-btn-bg: #8B3DFF;
+  --exp-btn-hover: #742AE0;
+  --exp-btn-fg: #FFFFFF;
+}
+
+body[data-theme="crimson-pro"] #experience.exp-redesign-section {
+  --exp-btn-bg: #D91E43;
+  --exp-btn-hover: #B91638;
+  --exp-btn-fg: #FFFFFF;
+}
+
+body[data-theme="midnight-sapphire"] #experience.exp-redesign-section {
+  --exp-btn-bg: #2F6DF6;
+  --exp-btn-hover: #2157D4;
+  --exp-btn-fg: #FFFFFF;
+}
+
+body[data-theme="obsidian-purple"] #experience.exp-redesign-section {
+  --exp-btn-bg: #7C4CD4;
+  --exp-btn-hover: #6939C0;
+  --exp-btn-fg: #FFFFFF;
+}
+
+body[data-theme="deep-ocean"] #experience.exp-redesign-section {
+  --exp-btn-fg: #03101a;
+}
+
+body[data-theme="sunset-ember"] #experience.exp-redesign-section {
+  --exp-btn-fg: #1a0b05;
+}
+
+body[data-theme="graphite-gold"] #experience.exp-redesign-section {
+  --exp-btn-fg: #14120c;
+}
+
+/* Master light lavender-white + navy + coral palette on Arctic Blue (default light theme) */
+:is(body[data-theme="arctic-blue"], body[data-theme="pastel-editorial"]) #experience.exp-redesign-section {
+  --exp-bg: #F4F6FF;
+  --exp-card: #FFFFFF;
+  --exp-surface-soft: #EEF2FF;
+  --exp-card-hover: #FFFFFF;
+  --exp-primary: #FF514F;
+  --exp-primary-rgb: 255, 81, 79;
+  --exp-secondary: #EF4444;
+  --exp-secondary-rgb: 239, 68, 68;
+  --exp-blue: #8B50E8;
+  --exp-accent-rgb: 139, 80, 232;
+  --exp-heading: #101F46;
+  --exp-body: #34415F;
+  --exp-muted: #77839E;
+  --exp-border: #DFE5F2;
+  --exp-border-accent: #DFE5F2;
+  --exp-border-hover: rgba(255, 81, 79, 0.45);
+  --exp-light-purple: #FFE9F0;
+  --exp-light-blue: #E5F0FF;
+  --exp-tag-blue-border: #DFE5F2;
+  --exp-tag-blue-fg: #263B69;
+  --exp-mark-blue-bg: linear-gradient(135deg, #E5F0FF, #F4F8FF);
+  --exp-mark-violet-bg: linear-gradient(135deg, #F0E9FF, #FAF7FF);
+  --exp-btn-bg: #FF514F;
+  --exp-btn-hover: #EF4444;
+  --exp-btn-fg: #FFFFFF;
+  --exp-shadow-sm: 0 6px 20px rgba(40, 65, 120, 0.08);
+  --exp-shadow-md: 0 14px 34px rgba(40, 65, 120, 0.12);
+}
+
+#experience.exp-redesign-section *,
+#experience.exp-redesign-section *::before,
+#experience.exp-redesign-section *::after {
+  box-sizing: border-box;
+}
+
+#experience.exp-redesign-section::before,
+#experience.exp-redesign-section::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+#experience.exp-redesign-section::before {
+  top: 48px;
+  right: -120px;
+  width: 300px;
+  height: 300px;
+  background: rgba(var(--exp-primary-rgb), 0.055);
+  border: 1px solid rgba(var(--exp-primary-rgb), 0.08);
+}
+
+#experience.exp-redesign-section::after {
+  bottom: 40px;
+  left: -130px;
+  width: 320px;
+  height: 320px;
+  background: rgba(var(--exp-secondary-rgb), 0.05);
+  border: 1px solid rgba(var(--exp-secondary-rgb), 0.08);
+}
+
+#experience .exp-shell {
+  width: min(100%, 1350px);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(36px, 4.5vw, 52px);
+}
+
+/* ── Subtle Reveal ── */
+#experience .exp-reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#experience .exp-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── 1. Section Header ── */
+#experience .exp-header {
+  max-width: 780px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+#experience .exp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  margin-bottom: 18px;
+  border: 1px solid var(--exp-border-accent);
+  border-radius: 999px;
+  background: var(--exp-light-purple);
+  color: var(--exp-primary);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+#experience .exp-badge svg {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 auto;
+}
+
+#experience .exp-title {
+  margin: 0;
+  color: var(--exp-heading) !important;
+  font-family: var(--ff-head, 'Outfit', system-ui, -apple-system, sans-serif);
+  font-size: clamp(2.05rem, 4.4vw, 3.15rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+
+#experience .exp-title-accent {
+  background: linear-gradient(95deg, var(--exp-primary) 0%, var(--exp-secondary) 55%, var(--exp-blue) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+#experience .exp-subtitle {
+  margin: 14px auto 0;
+  max-width: 680px;
+  color: var(--exp-body) !important;
+  font-size: clamp(0.95rem, 1.3vw, 1.0625rem);
+  line-height: 1.68;
+}
+
+/* ── Sub-section Headings ── */
+#experience .exp-block {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+#experience .exp-block-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+#experience .exp-block-heading-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+#experience .exp-block-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  border-radius: 12px;
+  background: var(--exp-light-purple);
+  border: 1px solid var(--exp-border-accent);
+  color: var(--exp-primary);
+}
+
+#experience .exp-block-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+#experience .exp-block-title {
+  margin: 0;
+  color: var(--exp-heading) !important;
+  font-family: var(--ff-head, 'Outfit', system-ui, -apple-system, sans-serif);
+  font-size: clamp(1.35rem, 2.2vw, 1.65rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+#experience .exp-block-kicker {
+  margin: 2px 0 0;
+  color: var(--exp-muted) !important;
+  font-size: 0.85rem;
+}
+
+#experience .exp-block-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--exp-border-accent);
+  background: var(--exp-light-purple);
+  color: var(--exp-primary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ── 2. Education Card ── */
+#experience .exp-edu-card {
+  position: relative;
+  padding: clamp(24px, 3vw, 34px);
+  border: 1px solid var(--exp-border-accent);
+  border-left: 4px solid var(--exp-primary);
+  border-radius: 20px;
+  background: var(--exp-card);
+  box-shadow: var(--exp-shadow-sm);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+#experience .exp-edu-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--exp-border-hover);
+  box-shadow: var(--exp-shadow-md);
+}
+
+#experience .exp-edu-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+#experience .exp-edu-identity {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-width: 0;
+}
+
+#experience .exp-edu-logo-wrap {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  flex: 0 0 68px;
+  padding: 6px;
+  border-radius: 16px;
+  background: #FFFFFF;
+  border: 1px solid var(--exp-border-accent);
+  box-shadow: 0 4px 12px rgba(var(--exp-primary-rgb), 0.12);
+}
+
+#experience .exp-edu-logo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 10px;
+  display: block;
+}
+
+#experience .exp-edu-copy {
+  min-width: 0;
+}
+
+#experience .exp-edu-degree {
+  margin: 0;
+  color: var(--exp-heading) !important;
+  font-family: var(--ff-head, 'Outfit', system-ui, -apple-system, sans-serif);
+  font-size: clamp(1.18rem, 2vw, 1.45rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+#experience .exp-edu-college {
+  margin: 5px 0 0;
+  color: var(--exp-primary) !important;
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+#experience .exp-edu-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 8px;
+  color: var(--exp-body);
+  font-size: 0.85rem;
+}
+
+#experience .exp-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#experience .exp-meta-item svg {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 auto;
+  color: var(--exp-primary);
+}
+
+#experience .exp-edu-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(120px, 1fr));
+  gap: 12px;
+  margin-top: 22px;
+  padding-top: 22px;
+  border-top: 1px solid var(--exp-border);
+}
+
+#experience .exp-edu-stat {
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--exp-border);
+  background: var(--exp-surface-soft);
+}
+
+#experience .exp-edu-stat-value {
+  display: block;
+  color: var(--exp-heading);
+  font-family: var(--ff-head, 'Outfit', system-ui, -apple-system, sans-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+#experience .exp-edu-stat-label {
+  display: block;
+  margin-top: 4px;
+  color: var(--exp-muted);
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+#experience .exp-coursework {
+  margin-top: 20px;
+}
+
+#experience .exp-subheading {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  color: var(--exp-heading) !important;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+#experience .exp-subheading svg {
+  width: 16px;
+  height: 16px;
+  color: var(--exp-primary);
+}
+
+#experience .exp-tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#experience .exp-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--exp-border-accent);
+  background: var(--exp-light-purple);
+  color: var(--exp-primary);
+  font-size: 0.79rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+#experience .exp-tag--blue {
+  border-color: var(--exp-tag-blue-border);
+  background: var(--exp-light-blue);
+  color: var(--exp-tag-blue-fg);
+}
+
+/* ── 3. Internship Experience Grid (3-Column Desktop) ── */
+#experience .exp-internships-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+
+#experience .exp-intern-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 26px;
+  border: 1px solid var(--exp-border-accent);
+  border-radius: 20px;
+  background: var(--exp-card);
+  box-shadow: var(--exp-shadow-sm);
+  transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease, background-color 0.24s ease;
+}
+
+#experience .exp-intern-card:hover {
+  transform: translateY(-5px);
+  background: var(--exp-card-hover);
+  border-color: var(--exp-border-hover);
+  box-shadow: var(--exp-shadow-md);
+}
+
+/* Card Top Area: Logo + Vertical Separator + Company/Role/Category */
+#experience .exp-card-top {
+  display: grid;
+  grid-template-columns: 56px 1px minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  min-height: 82px;
+}
+
+#experience .exp-company-mark {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--exp-light-purple) 0%, var(--exp-light-blue) 100%);
+  border: 1px solid var(--exp-border-accent);
+  color: var(--exp-primary);
+  font-family: var(--ff-head, 'Outfit', system-ui, sans-serif);
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+#experience .exp-company-mark--blue {
+  background: var(--exp-mark-blue-bg);
+  color: var(--exp-tag-blue-fg);
+  border-color: var(--exp-tag-blue-border);
+}
+
+#experience .exp-company-mark--violet {
+  background: var(--exp-mark-violet-bg);
+  color: var(--exp-secondary);
+}
+
+#experience .exp-vdivider {
+  width: 1px;
+  height: 52px;
+  background: var(--exp-border);
+}
+
+#experience .exp-company-copy {
+  min-width: 0;
+}
+
+#experience .exp-company-name {
+  margin: 0;
+  color: var(--exp-heading) !important;
+  font-family: var(--ff-head, 'Outfit', system-ui, sans-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+#experience .exp-role-title {
+  margin: 3px 0 8px;
+  color: var(--exp-body) !important;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+#experience .exp-category-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--exp-light-purple);
+  border: 1px solid var(--exp-border-accent);
+  color: var(--exp-primary);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* Middle Area: Horizontal Divider + Duration/Mode 2-Col Row */
+#experience .exp-hdivider {
+  height: 1px;
+  margin: 18px 0;
+  background: var(--exp-border);
+}
+
+#experience .exp-meta-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--exp-border);
+  background: var(--exp-surface-soft);
+}
+
+#experience .exp-meta-cell {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+#experience .exp-meta-cell svg {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  margin-top: 2px;
+  color: var(--exp-primary);
+}
+
+#experience .exp-meta-label {
+  display: block;
+  color: var(--exp-muted);
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+}
+
+#experience .exp-meta-value {
+  display: block;
+  margin-top: 2px;
+  color: var(--exp-heading);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+/* Description Bullets */
+#experience .exp-bullets {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin: 20px 0 22px;
+  padding: 0;
+  list-style: none;
+}
+
+#experience .exp-bullets li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--exp-body);
+  font-size: 0.885rem;
+  line-height: 1.55;
+}
+
+#experience .exp-bullets li svg {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  margin-top: 2px;
+  color: var(--exp-primary);
+}
+
+/* Bottom Area: Tech Stack + Full-Width Action Button */
+#experience .exp-card-bottom {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--exp-border);
+}
+
+#experience .exp-tech-label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--exp-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+#experience .exp-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid var(--exp-btn-bg);
+  border-radius: 12px;
+  background: var(--exp-btn-bg);
+  color: var(--exp-btn-fg) !important;
+  font-family: var(--ff-body, 'DM Sans', system-ui, sans-serif);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#experience .exp-action-btn:hover {
+  background: var(--exp-btn-hover);
+  border-color: var(--exp-btn-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(var(--exp-primary-rgb), 0.24);
+}
+
+#experience .exp-action-btn:focus-visible {
+  outline: 2px solid var(--exp-secondary);
+  outline-offset: 2px;
+}
+
+#experience .exp-action-btn svg {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+}
+
+#experience .exp-detail-note {
+  margin: -6px 0 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--exp-border-accent);
+  background: var(--exp-light-purple);
+  color: var(--exp-body);
+  font-size: 0.78rem;
+  line-height: 1.48;
+}
+
+#experience .exp-detail-note[hidden] {
+  display: none;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1080px) {
+  #experience .exp-internships-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #experience .exp-intern-card:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 720px) {
+  #experience.exp-redesign-section {
+    padding: 52px 14px !important;
+  }
+
+  #experience .exp-edu-stats {
+    grid-template-columns: 1fr;
+  }
+
+  #experience .exp-internships-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  #experience .exp-intern-card:last-child {
+    grid-column: auto;
+  }
+
+  #experience .exp-intern-card {
+    padding: 20px;
+  }
+
+  #experience .exp-edu-identity {
+    align-items: flex-start;
+  }
+
+  #experience .exp-edu-logo-wrap {
+    width: 56px;
+    height: 56px;
+    flex: 0 0 56px;
+  }
+
+  #experience .exp-meta-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #experience .exp-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  #experience .exp-edu-card,
+  #experience .exp-intern-card,
+  #experience .exp-action-btn {
+    transition: none !important;
+  }
+}
+
+/* ---------- Stylish Animated Internship Cards & Bullet Fix ---------- */
+#experience .exp-intern-card li::before {
+  content: none !important;
+  display: none !important;
+}
+
+#experience .exp-intern-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px !important;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FAF9FF 100%) !important;
+  border: 1px solid #E1E3F5 !important;
+  box-shadow: 0 10px 28px rgba(40, 65, 120, 0.07) !important;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease !important;
+}
+
+#experience .exp-intern-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--card-accent-grad, linear-gradient(90deg, #FF514F, #F43F91));
+  opacity: 0.92;
+  transition: height 0.25s ease;
+}
+
+#experience .exp-intern-card:hover {
+  transform: translateY(-6px) !important;
+  border-color: var(--card-accent-border, rgba(255, 81, 79, 0.4)) !important;
+  box-shadow: 0 20px 42px var(--card-accent-glow, rgba(255, 81, 79, 0.16)) !important;
+}
+
+#experience .exp-intern-card:hover::before {
+  height: 5px;
+}
+
+/* Per-card distinct color themes */
+#experience .exp-intern-card:nth-child(1) {
+  --card-accent-grad: linear-gradient(90deg, #FF514F 0%, #F43F91 100%);
+  --card-accent-soft: #FFE8EF;
+  --card-accent-fg: #E11D48;
+  --card-accent-border: rgba(255, 81, 79, 0.42);
+  --card-accent-glow: rgba(255, 81, 79, 0.16);
+}
+
+#experience .exp-intern-card:nth-child(2) {
+  --card-accent-grad: linear-gradient(90deg, #3988E8 0%, #6366F1 100%);
+  --card-accent-soft: #E5F0FF;
+  --card-accent-fg: #2563EB;
+  --card-accent-border: rgba(57, 136, 232, 0.42);
+  --card-accent-glow: rgba(57, 136, 232, 0.16);
+}
+
+#experience .exp-intern-card:nth-child(3) {
+  --card-accent-grad: linear-gradient(90deg, #8B35F0 0%, #A855F7 100%);
+  --card-accent-soft: #EEE8FF;
+  --card-accent-fg: #7C3AED;
+  --card-accent-border: rgba(139, 53, 240, 0.42);
+  --card-accent-glow: rgba(139, 53, 240, 0.16);
+}
+
+#experience .exp-intern-card .exp-company-mark {
+  background: var(--card-accent-soft) !important;
+  color: var(--card-accent-fg) !important;
+  border: 1px solid var(--card-accent-border) !important;
+  border-radius: 14px !important;
+  font-weight: 800 !important;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+#experience .exp-intern-card:hover .exp-company-mark {
+  transform: scale(1.08) rotate(-2deg);
+}
+
+#experience .exp-intern-card .exp-category-badge {
+  background: var(--card-accent-soft) !important;
+  color: var(--card-accent-fg) !important;
+  border: 1px solid transparent !important;
+  font-weight: 700 !important;
+}
+
+#experience .exp-intern-card .exp-meta-row {
+  background: #F4F5FF !important;
+  border: 1px solid #E1E3F5 !important;
+  border-radius: 14px !important;
+}
+
+#experience .exp-intern-card .exp-bullet-list svg,
+#experience .exp-intern-card li svg {
+  color: var(--card-accent-fg) !important;
+}
+
+#experience .exp-intern-card .exp-action-btn {
+  background: var(--card-accent-grad) !important;
+  border: none !important;
+  color: #FFFFFF !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 20px var(--card-accent-glow) !important;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease !important;
+}
+
+#experience .exp-intern-card .exp-action-btn:hover {
+  transform: translateY(-2px) !important;
+  filter: brightness(1.05);
+  box-shadow: 0 12px 26px var(--card-accent-glow) !important;
+}
+
+/* Staggered card entrance animation */
+#experience .exp-intern-card {
+  animation: expCardRise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+#experience .exp-intern-card:nth-child(2) { animation-delay: 0.1s; }
+#experience .exp-intern-card:nth-child(3) { animation-delay: 0.2s; }
+
+@keyframes expCardRise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Horizontal Internship Timeline Strip ---------- */
+#experience .exp-int-timeline {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: #FFFFFF;
+  border: 1px solid #E1E3F5;
+  box-shadow: 0 8px 24px rgba(40, 65, 120, 0.05);
+  position: relative;
+}
+
+#experience .exp-int-tl-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 13px;
+  background: #F4F5FF;
+  border: 1px solid #E1E3F5;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+#experience .exp-int-tl-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(40, 65, 120, 0.09);
+}
+
+#experience .exp-int-tl-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+#experience .exp-int-tl--purple { background: linear-gradient(135deg, #F3EEFF, #FFFFFF); border-color: rgba(139, 53, 240, 0.24); }
+#experience .exp-int-tl--purple .exp-int-tl-dot { background: #8B35F0; box-shadow: 0 0 0 4px rgba(139, 53, 240, 0.18); }
+
+#experience .exp-int-tl--blue { background: linear-gradient(135deg, #E5F0FF, #FFFFFF); border-color: rgba(57, 136, 232, 0.24); }
+#experience .exp-int-tl--blue .exp-int-tl-dot { background: #3988E8; box-shadow: 0 0 0 4px rgba(57, 136, 232, 0.18); }
+
+#experience .exp-int-tl--coral { background: linear-gradient(135deg, #FFE8EF, #FFFFFF); border-color: rgba(255, 81, 79, 0.24); }
+#experience .exp-int-tl--coral .exp-int-tl-dot { background: #FF514F; box-shadow: 0 0 0 4px rgba(255, 81, 79, 0.18); }
+
+#experience .exp-int-tl-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+#experience .exp-int-tl-meta strong {
+  font-family: 'Outfit', sans-serif;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #101F46;
+  line-height: 1.2;
+}
+
+#experience .exp-int-tl-meta span {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #46516F;
+}
+
+/* Shimmer sweep on Internship cards */
+#experience .exp-intern-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.52) 50%, transparent 100%);
+  transform: skewX(-18deg);
+  pointer-events: none;
+  transition: left 0.65s ease;
+}
+
+#experience .exp-intern-card:hover::after {
+  left: 145%;
+}
+
+@media (max-width: 820px) {
+  #experience .exp-int-timeline {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}

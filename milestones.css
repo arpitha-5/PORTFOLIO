@@ -1,0 +1,677 @@
+/* ==========================================================================
+   ACHIEVEMENTS & CERTIFICATIONS — PASTEL PURPLE/PINK/LAVENDER REDESIGN
+   Matches reference UI closely while reusing milestones-data.js & milestones-ui.js
+   ========================================================================== */
+
+body #achievements.milestones-section {
+  --ac-bg: #F4F5FF;
+  --ac-card: #FFFFFF;
+  --ac-heading: #111B45;
+  --ac-text: #354064;
+  --ac-purple: #8B35F0;
+  --ac-pink: #F43F91;
+  --ac-coral: #FF5B65;
+  --ac-blue: #3995F5;
+  --ac-lavender: #EEE8FF;
+  --ac-soft-pink: #FFEAF3;
+  --ac-soft-blue: #E7F2FF;
+  --ac-border: #E1E3F5;
+
+  position: relative;
+  width: 100%;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 84px 24px 96px !important;
+  background:
+    radial-gradient(circle at 6% 8%, rgba(238, 232, 255, 0.85) 0%, transparent 34%),
+    radial-gradient(circle at 94% 12%, rgba(255, 234, 243, 0.72) 0%, transparent 34%),
+    radial-gradient(circle at 86% 88%, rgba(231, 242, 255, 0.75) 0%, transparent 36%),
+    var(--ac-bg) !important;
+  border-top: 1px solid var(--ac-border);
+  border-bottom: 1px solid var(--ac-border);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: var(--ac-text);
+  overflow-x: clip;
+  box-sizing: border-box;
+  isolation: isolate;
+}
+
+body #achievements.milestones-section *,
+body #achievements.milestones-section *::before,
+body #achievements.milestones-section *::after {
+  box-sizing: border-box;
+}
+
+body #achievements .ac-shell {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* ---------- Centered Section Header ---------- */
+body #achievements .ac-header {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 44px;
+  position: relative;
+}
+
+body #achievements .ac-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 18px;
+  border-radius: 999px;
+  background: var(--ac-lavender);
+  border: 1px solid rgba(139, 53, 240, 0.22);
+  box-shadow: 0 4px 14px rgba(139, 53, 240, 0.08);
+  color: var(--ac-heading);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+body #achievements .ac-badge svg {
+  width: 15px;
+  height: 15px;
+  color: var(--ac-purple);
+  flex-shrink: 0;
+}
+
+body #achievements .ac-title {
+  font-family: 'Outfit', 'Inter', sans-serif !important;
+  font-size: clamp(32px, 4.2vw, 48px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: var(--ac-heading) !important;
+  margin: 0 0 12px;
+}
+
+body #achievements .ac-title-accent {
+  background: linear-gradient(95deg, #8B35F0 0%, #D946EF 52%, #F43F91 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+body #achievements .ac-subtitle {
+  font-size: 15px;
+  line-height: 1.62;
+  color: var(--ac-text);
+  margin: 0 auto;
+  max-width: 650px;
+}
+
+body #achievements .ac-header::after {
+  content: '';
+  display: block;
+  width: 54px;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #8B35F0, #F43F91);
+  margin: 16px auto 0;
+}
+
+/* ---------- Scroll Reveal ---------- */
+body #achievements .ac-reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1), transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body #achievements .ac-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- Groups ---------- */
+body #achievements .ac-group {
+  margin-bottom: 48px;
+}
+
+body #achievements .ac-group:last-child {
+  margin-bottom: 0;
+}
+
+body #achievements .ac-group-divider {
+  padding-top: 44px;
+  border-top: 1px solid var(--ac-border);
+}
+
+body #achievements .ac-group-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+body #achievements .ac-group-header-centered {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+body #achievements .ac-group-title {
+  font-family: 'Outfit', 'Inter', sans-serif !important;
+  font-size: clamp(22px, 2.5vw, 27px);
+  font-weight: 800;
+  color: var(--ac-heading) !important;
+  margin: 0 0 6px;
+}
+
+body #achievements .ac-group-subtitle {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ac-text);
+  margin: 0;
+  max-width: 680px;
+}
+
+body #achievements .ac-count-pill {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--ac-soft-pink);
+  border: 1px solid rgba(244, 63, 145, 0.24);
+  color: var(--ac-purple);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* ---------- 5 Achievement Cards Row ---------- */
+body #achievements .ac-achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+}
+
+body #achievements .ac-achievement-card,
+body #achievements .ac-cert-card {
+  position: relative;
+  background: var(--ac-card);
+  border: 1px solid var(--ac-border);
+  border-radius: 18px;
+  padding: 20px 18px;
+  box-shadow: 0 8px 24px rgba(40, 65, 120, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+body #achievements .ac-achievement-card {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FAF9FF 100%);
+}
+
+body #achievements .ac-achievement-card:nth-child(1) { border-top: 3px solid var(--ac-pink); }
+body #achievements .ac-achievement-card:nth-child(2) { border-top: 3px solid var(--ac-blue); }
+body #achievements .ac-achievement-card:nth-child(3) { border-top: 3px solid var(--ac-purple); }
+body #achievements .ac-achievement-card:nth-child(4) { border-top: 3px solid var(--ac-coral); }
+body #achievements .ac-achievement-card:nth-child(5) { border-top: 3px solid #22C55E; }
+
+body #achievements .ac-achievement-card:hover,
+body #achievements .ac-cert-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 34px rgba(139, 53, 240, 0.12);
+  border-color: rgba(139, 53, 240, 0.36);
+}
+
+body #achievements .ac-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+body #achievements .ac-icon-box {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+}
+
+body #achievements .ac-achievement-card:hover .ac-icon-box,
+body #achievements .ac-cert-card:hover .ac-icon-box {
+  transform: scale(1.07);
+}
+
+body #achievements .ac-icon-box svg {
+  width: 21px;
+  height: 21px;
+}
+
+body #achievements .ac-icon-box--primary {
+  background: var(--ac-soft-pink);
+  color: var(--ac-pink);
+}
+
+body #achievements .ac-icon-box--secondary {
+  background: var(--ac-soft-blue);
+  color: var(--ac-blue);
+}
+
+body #achievements .ac-icon-box--accent {
+  background: var(--ac-lavender);
+  color: var(--ac-purple);
+}
+
+body #achievements .ac-achievement-card:nth-child(4) .ac-icon-box {
+  background: #FFEBEF;
+  color: var(--ac-coral);
+}
+
+body #achievements .ac-achievement-card:nth-child(5) .ac-icon-box {
+  background: #E4F8EF;
+  color: #16A34A;
+}
+
+body #achievements .ac-number {
+  font-family: 'Outfit', 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  color: #6B7294;
+}
+
+body #achievements .ac-card-title {
+  font-family: 'Outfit', 'Inter', sans-serif !important;
+  font-size: 15.5px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--ac-heading) !important;
+  margin: 0;
+}
+
+body #achievements .ac-card-desc {
+  font-size: 12.8px;
+  line-height: 1.55;
+  color: var(--ac-text);
+  margin: 0;
+}
+
+/* ---------- Certification Category Filters ---------- */
+body #achievements .ac-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+body #achievements .ac-filter-btn {
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 1px solid var(--ac-border);
+  color: var(--ac-heading);
+  font-family: 'Inter', sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(40, 65, 120, 0.04);
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.18s ease, box-shadow 0.2s ease;
+}
+
+body #achievements .ac-filter-btn:hover {
+  border-color: rgba(139, 53, 240, 0.45);
+  color: var(--ac-purple);
+  transform: translateY(-1px);
+}
+
+body #achievements .ac-filter-btn[aria-pressed="true"] {
+  background: linear-gradient(135deg, #8B35F0 0%, #A855F7 100%);
+  border-color: #8B35F0;
+  color: #FFFFFF;
+  box-shadow: 0 6px 18px rgba(139, 53, 240, 0.28);
+}
+
+body #achievements .ac-filter-status {
+  text-align: center;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #6B7294;
+  margin: 0 0 22px;
+}
+
+/* ---------- 9 Certification Cards (3x3 Grid) ---------- */
+body #achievements .ac-certs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+body #achievements .ac-cert-card {
+  animation: acCardFadeIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes acCardFadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+body #achievements .ac-cert-issuer-row {
+  font-size: 13px;
+  color: var(--ac-text);
+  margin: 0;
+}
+
+body #achievements .ac-cert-issuer-row strong {
+  color: var(--ac-heading);
+  font-weight: 700;
+}
+
+body #achievements .ac-cert-footer {
+  margin-top: auto;
+  padding-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+body #achievements .ac-domain-badge {
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+body #achievements .ac-domain-badge--primary {
+  background: var(--ac-soft-pink);
+  color: #BE185D;
+}
+
+body #achievements .ac-domain-badge--secondary {
+  background: var(--ac-soft-blue);
+  color: #1D4ED8;
+}
+
+body #achievements .ac-domain-badge--accent {
+  background: var(--ac-lavender);
+  color: #6D28D9;
+}
+
+body #achievements .ac-cert-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ac-purple);
+  text-decoration: none;
+}
+
+body #achievements .ac-cert-link:hover {
+  text-decoration: underline;
+}
+
+body #achievements .ac-empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 28px;
+  color: var(--ac-text);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1140px) {
+  body #achievements .ac-achievements-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  body #achievements .ac-certs-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  body #achievements.milestones-section {
+    padding: 64px 16px 72px !important;
+  }
+
+  body #achievements .ac-group-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  body #achievements .ac-achievements-grid {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+
+  body #achievements .ac-filters {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  body #achievements .ac-filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  body #achievements .ac-certs-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body #achievements.milestones-section *,
+  body #achievements.milestones-section *::before,
+  body #achievements.milestones-section *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  body #achievements .ac-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* ==========================================================================
+   PREMIUM STYLISH POLISH — TINTED CARDS, SHIMMER, SERIAL PILLS & MOTION
+   ========================================================================== */
+
+/* Frosted pill tray around the certification filters */
+body #achievements .ac-filters {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 14px;
+  padding: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid #E1E3F5;
+  box-shadow: 0 8px 24px rgba(139, 53, 240, 0.06);
+  backdrop-filter: blur(10px);
+}
+
+body #achievements .ac-filter-btn {
+  border-color: transparent;
+  box-shadow: none;
+  background: transparent;
+}
+
+body #achievements .ac-filter-btn:hover {
+  background: #F4F0FF;
+  border-color: transparent;
+}
+
+/* Subtle diagonal shimmer overlay for both card types */
+body #achievements .ac-achievement-card,
+body #achievements .ac-cert-card {
+  overflow: hidden;
+  border-radius: 20px !important;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease !important;
+}
+
+body #achievements .ac-achievement-card::after,
+body #achievements .ac-cert-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.55) 50%, transparent 100%);
+  transform: skewX(-18deg);
+  pointer-events: none;
+  transition: left 0.65s ease;
+}
+
+body #achievements .ac-achievement-card:hover::after,
+body #achievements .ac-cert-card:hover::after {
+  left: 145%;
+}
+
+/* Serial number pill badges */
+body #achievements .ac-number {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(244, 245, 255, 0.95);
+  border: 1px solid rgba(225, 227, 245, 0.95);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #5B6488;
+}
+
+/* Achievement cards: rich pastel corner glow + unique accent */
+body #achievements .ac-achievement-card:nth-child(1) {
+  background: radial-gradient(circle at 0% 0%, rgba(244, 63, 145, 0.12) 0%, #FFFFFF 55%) !important;
+  border-top: 3.5px solid #F43F91 !important;
+}
+body #achievements .ac-achievement-card:nth-child(1):hover {
+  transform: translateY(-6px) !important;
+  box-shadow: 0 20px 38px rgba(244, 63, 145, 0.18) !important;
+  border-color: rgba(244, 63, 145, 0.45) !important;
+}
+body #achievements .ac-achievement-card:nth-child(1) .ac-number { background: #FFEAF3; color: #BE185D; border-color: rgba(244, 63, 145, 0.2); }
+
+body #achievements .ac-achievement-card:nth-child(2) {
+  background: radial-gradient(circle at 0% 0%, rgba(57, 149, 245, 0.12) 0%, #FFFFFF 55%) !important;
+  border-top: 3.5px solid #3995F5 !important;
+}
+body #achievements .ac-achievement-card:nth-child(2):hover {
+  transform: translateY(-6px) !important;
+  box-shadow: 0 20px 38px rgba(57, 149, 245, 0.18) !important;
+  border-color: rgba(57, 149, 245, 0.45) !important;
+}
+body #achievements .ac-achievement-card:nth-child(2) .ac-number { background: #E7F2FF; color: #1D4ED8; border-color: rgba(57, 149, 245, 0.2); }
+
+body #achievements .ac-achievement-card:nth-child(3) {
+  background: radial-gradient(circle at 0% 0%, rgba(139, 53, 240, 0.12) 0%, #FFFFFF 55%) !important;
+  border-top: 3.5px solid #8B35F0 !important;
+}
+body #achievements .ac-achievement-card:nth-child(3):hover {
+  transform: translateY(-6px) !important;
+  box-shadow: 0 20px 38px rgba(139, 53, 240, 0.18) !important;
+  border-color: rgba(139, 53, 240, 0.45) !important;
+}
+body #achievements .ac-achievement-card:nth-child(3) .ac-number { background: #EEE8FF; color: #6D28D9; border-color: rgba(139, 53, 240, 0.2); }
+
+body #achievements .ac-achievement-card:nth-child(4) {
+  background: radial-gradient(circle at 0% 0%, rgba(255, 91, 101, 0.12) 0%, #FFFFFF 55%) !important;
+  border-top: 3.5px solid #FF5B65 !important;
+}
+body #achievements .ac-achievement-card:nth-child(4):hover {
+  transform: translateY(-6px) !important;
+  box-shadow: 0 20px 38px rgba(255, 91, 101, 0.18) !important;
+  border-color: rgba(255, 91, 101, 0.45) !important;
+}
+body #achievements .ac-achievement-card:nth-child(4) .ac-number { background: #FFEBEF; color: #E11D48; border-color: rgba(255, 91, 101, 0.2); }
+
+body #achievements .ac-achievement-card:nth-child(5) {
+  background: radial-gradient(circle at 0% 0%, rgba(25, 185, 129, 0.12) 0%, #FFFFFF 55%) !important;
+  border-top: 3.5px solid #19B981 !important;
+}
+body #achievements .ac-achievement-card:nth-child(5):hover {
+  transform: translateY(-6px) !important;
+  box-shadow: 0 20px 38px rgba(25, 185, 129, 0.18) !important;
+  border-color: rgba(25, 185, 129, 0.45) !important;
+}
+body #achievements .ac-achievement-card:nth-child(5) .ac-number { background: #E4F8EF; color: #047857; border-color: rgba(25, 185, 129, 0.2); }
+
+/* Certification cards: soft corner accent gradient + icon bounce */
+body #achievements .ac-cert-card {
+  background: linear-gradient(160deg, #FFFFFF 45%, #F8F6FF 100%) !important;
+  border-left: 3.5px solid #8B35F0 !important;
+}
+
+body #achievements .ac-cert-card:nth-child(3n+1) {
+  border-left-color: #F43F91 !important;
+  background: radial-gradient(circle at 100% 0%, rgba(244, 63, 145, 0.08) 0%, #FFFFFF 60%) !important;
+}
+
+body #achievements .ac-cert-card:nth-child(3n+2) {
+  border-left-color: #3995F5 !important;
+  background: radial-gradient(circle at 100% 0%, rgba(57, 149, 245, 0.08) 0%, #FFFFFF 60%) !important;
+}
+
+body #achievements .ac-cert-card:nth-child(3n+3) {
+  border-left-color: #8B35F0 !important;
+  background: radial-gradient(circle at 100% 0%, rgba(139, 53, 240, 0.08) 0%, #FFFFFF 60%) !important;
+}
+
+body #achievements .ac-cert-card:hover {
+  transform: translateY(-6px) !important;
+  box-shadow: 0 20px 38px rgba(139, 53, 240, 0.14) !important;
+  border-color: rgba(139, 53, 240, 0.36) !important;
+}
+
+body #achievements .ac-achievement-card:hover .ac-icon-box,
+body #achievements .ac-cert-card:hover .ac-icon-box {
+  transform: scale(1.1) rotate(-4deg) !important;
+}
+
+body #achievements .ac-icon-box {
+  box-shadow: 0 6px 14px rgba(40, 65, 120, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+}
+
+/* Staggered entrance animation for the 5 achievements */
+body #achievements .ac-achievement-card {
+  animation: acCardFadeIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+body #achievements .ac-achievement-card:nth-child(2) { animation-delay: 0.07s; }
+body #achievements .ac-achievement-card:nth-child(3) { animation-delay: 0.14s; }
+body #achievements .ac-achievement-card:nth-child(4) { animation-delay: 0.21s; }
+body #achievements .ac-achievement-card:nth-child(5) { animation-delay: 0.28s; }
+
+/* Animated glow pulse on section badge */
+body #achievements .ac-badge {
+  box-shadow: 0 0 0 4px rgba(139, 53, 240, 0.08), 0 6px 18px rgba(139, 53, 240, 0.12);
+}
+
+@media (max-width: 680px) {
+  body #achievements .ac-filters {
+    width: 100%;
+    border-radius: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body #achievements.milestones-section *,
+  body #achievements.milestones-section *::before,
+  body #achievements.milestones-section *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  body #achievements .ac-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
